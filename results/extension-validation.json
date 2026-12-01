@@ -1,0 +1,149 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/raw.jsonl": "b618ab347ecb4f530dd66493993188d5a0b0bc95c5bb9cf8ead496d863a40987",
+  "results/extension/summary.json": "204776a24e0776735237b62712f2abf93db62957f7726563c7b3f6d500630334",
+  "PROTOCOL.md": "53a1b86efdcb68c06ac6ddd2a95b7a4d75ac045f8834842cc3450db8720fa3a3"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count",
+   "ok": true,
+   "detail": "120 rows, expected 120 (60 MDPs x 2 lengths)"
+  },
+  {
+   "name": "no duplicate (seed, length)",
+   "ok": true,
+   "detail": "120 unique of 120"
+  },
+  {
+   "name": "cohort is seeds 0 to 59",
+   "ok": true,
+   "detail": "60 distinct seeds"
+  },
+  {
+   "name": "no development seed in evaluation",
+   "ok": true,
+   "detail": "dev seeds present: []"
+  },
+  {
+   "name": "each seed has both lengths",
+   "ok": true,
+   "detail": "lengths per seed are {3, 10}"
+  },
+  {
+   "name": "runner write order (seed ascending, length 3 then 10)",
+   "ok": true,
+   "detail": "file order vs runner loop order"
+  },
+  {
+   "name": "size is 30 preferences",
+   "ok": true,
+   "detail": "size field on every row"
+  },
+  {
+   "name": "tie fraction is k/30 in [0, 1]",
+   "ok": true,
+   "detail": "bad rows: []"
+  },
+  {
+   "name": "normalized returns finite and at most 1",
+   "ok": true,
+   "detail": "bad rows: []"
+  },
+  {
+   "name": "recomputed summary matches summary.json",
+   "ok": true,
+   "detail": "recomputed mean D 0.056827, reported 0.05682743713311949"
+  },
+  {
+   "name": "sealed files unchanged (results/freeze.json)",
+   "ok": true,
+   "detail": "7 of 7 hashes match"
+  },
+  {
+   "name": "progress log covers seeds 0 to 59 once each",
+   "ok": true,
+   "detail": "60 progress lines"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 0 and 5 in the file",
+   "rejected": true,
+   "caught_by": [
+    "runner write order (seed ascending, length 3 then 10)"
+   ]
+  },
+  {
+   "name": "score change: partial_return +0.25 on seed 4 length 3",
+   "rejected": true,
+   "caught_by": [
+    "recomputed summary matches summary.json"
+   ]
+  },
+  {
+   "name": "membership change: seed 59 replaced by dev seed 1000",
+   "rejected": true,
+   "caught_by": [
+    "cohort is seeds 0 to 59",
+    "no development seed in evaluation",
+    "each seed has both lengths",
+    "runner write order (seed ascending, length 3 then 10)",
+    "recomputed summary matches summary.json"
+   ]
+  },
+  {
+   "name": "membership change: seed 59 relabelled as seed 60",
+   "rejected": true,
+   "caught_by": [
+    "cohort is seeds 0 to 59",
+    "each seed has both lengths",
+    "runner write order (seed ascending, length 3 then 10)",
+    "recomputed summary matches summary.json"
+   ]
+  },
+  {
+   "name": "label flip: regret and partial_return swapped at both lengths of seed 4",
+   "rejected": true,
+   "caught_by": [
+    "recomputed summary matches summary.json"
+   ]
+  },
+  {
+   "name": "label flip: length labels 3 and 10 swapped for seed 4, file re-sorted",
+   "rejected": true,
+   "caught_by": [
+    "recomputed summary matches summary.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.05682743713311949,
+  "n_mdps": 60,
+  "mean_d": 0.05682743713311949,
+  "ci95": [
+   -0.08281317379019469,
+   0.21053114989168398
+  ],
+  "wilcoxon_p": 0.9143682264976468,
+  "discordant": 40,
+  "verdict": "inconclusive",
+  "mechanism_spearman_tie_drop_vs_d": 0.22270935428364055,
+  "mean_tie_fraction": {
+   "3": 0.23944444444444443,
+   "10": 0.08777777777777776
+  },
+  "near_optimal_counts": {
+   "3": {
+    "regret": 53,
+    "partial_return": 49
+   },
+   "10": {
+    "regret": 54,
+    "partial_return": 49
+   }
+  }
+ }
+}

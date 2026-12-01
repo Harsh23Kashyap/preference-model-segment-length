@@ -1,0 +1,80 @@
+{
+ "paper": {
+  "title": "Models of human preference for learning reward functions",
+  "version": "arXiv 2206.02231v3",
+  "url": "https://arxiv.org/abs/2206.02231v3",
+  "pdf_sha256": "c8bb6c6a0706658ad3010c360e0c2394b998bca1dee83f0717e1b0168adc76d3"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Preference models for learning reward functions (2.1, 2.2)",
+  "6 Results from learning reward functions (intro, 6.1 algorithm)",
+  "6.2 Results from synthetic preferences",
+  "A.1 Limitations",
+  "F.2.1 Learning reward functions from 100 randomly generated MDPs (design choices, Figure 14, Tables 4 and 5)"
+ ],
+ "pages_total": 40,
+ "pages_read": 10,
+ "pages_skimmed": 30,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  13,
+  14,
+  15,
+  20,
+  32,
+  33
+ ],
+ "figures_total": 23,
+ "figures_inspected": [
+  "Figure 1 (caption, segment intuition)",
+  "Figure 9 (design pattern, caption)",
+  "Figure 10 (near-optimal percentage vs preference set size, inspected as image random_MDPs-near_optimal.png)",
+  "Figure 14 (better than random, caption)",
+  "Table 4 (Wilcoxon tests)",
+  "Table 5 (near-optimal counts)"
+ ],
+ "code": {
+  "repo": "https://github.com/Stephanehk/Learning-OA-From-Prefs",
+  "commit": "2de458b6805936186df3cccb5aca549414b73b5d",
+  "license": "none (no LICENSE file)",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 68
+   },
+   {
+    "path": "learn_advantage/algorithms/models.py",
+    "lines": 132
+   },
+   {
+    "path": "learn_advantage/utils/pref_dataset_utils.py",
+    "lines": 89
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "Sections 3, 4, 5, 6.3, 7 and appendices B to E, F.1, F.2.2 onward",
+   "reason": "skimmed: theory, human dataset collection and human-preference results are not the reproduced result"
+  },
+  {
+   "path": "learn_advantage/env, rl_algos.py, analysis/",
+   "reason": "not read at express depth; the reimplementation writes its own gridworld and value iteration"
+  },
+  {
+   "path": "Human preference dataset (Dataverse)",
+   "reason": "not used by the synthetic result"
+  }
+ ],
+ "open_questions": [
+  "Figure 10 bottom ratio plots were not inspected as images.",
+  "The exact reward-learning hyperparameters (epochs, learning rate) for Figure 10 are not stated in the sections read.",
+  "Segment pair sampling for absorbing-state segments: the body says start state and three actions uniformly random; behaviour after reaching a terminal cell is in F.2.2, skimmed."
+ ]
+}

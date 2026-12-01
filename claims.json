@@ -1,0 +1,161 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 60 synthetic gridworlds, the regret model's advantage over the partial return model did not detectably shrink when segments grew from 3 to 10 actions: mean change 0.057, 95% interval -0.083 to 0.211, Wilcoxon p 0.914, so the result is inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/mean_d",
+    "results/extension/summary.json#/ci95",
+    "results/extension/summary.json#/wilcoxon_p",
+    "results/extension/summary.json#/verdict",
+    "results/extension/summary.json#/n_mdps"
+   ],
+   "display_values": [
+    "60",
+    "3",
+    "10",
+    "0.057",
+    "95%",
+    "-0.083",
+    "0.211",
+    "0.914"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "40 of 60 MDPs had a nonzero paired difference, above the sealed floor of 20.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/discordant",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "40",
+    "60",
+    "20"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The smallest mean change this design could detect was 0.34, so a smaller effect is not ruled out.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.34"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Near optimal counts, regret vs partial return, were 53 vs 49 of 60 at length 3 and 54 vs 49 of 60 at length 10.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/near_optimal_counts"
+   ],
+   "display_values": [
+    "53",
+    "49",
+    "60",
+    "3",
+    "54",
+    "10"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The partial return tie fraction fell from 0.239 at length 3 to 0.088 at length 10, and its per-MDP drop correlated with the change at Spearman 0.223, with no test run.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/mean_tie_fraction",
+    "results/extension/summary.json#/mechanism_spearman_tie_drop_vs_d"
+   ],
+   "display_values": [
+    "0.239",
+    "3",
+    "0.088",
+    "10",
+    "0.223"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "On a 20-MDP development slice at length 3, the reimplementation reproduced the paper's ordering: 10 vs 5, 18 vs 12 and 20 vs 19 of 20 near optimal at 3, 30 and 300 preferences, against reported 51 vs 41, 83 vs 73 and 97 vs 86 of 100.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/dev/baseline.jsonl"
+   ],
+   "display_values": [
+    "20",
+    "3",
+    "10",
+    "5",
+    "18",
+    "12",
+    "19",
+    "30",
+    "300",
+    "51",
+    "41",
+    "83",
+    "73",
+    "97",
+    "86",
+    "100"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "An independent validator passed 12 of 12 checks and rejected 6 of 6 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "12",
+    "6"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched 120 of 120 rows with a maximum absolute difference of 0.0 and the same verdict.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rows_compared",
+    "results/rerun.json#/max_abs_difference",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "120",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Equivalence is not claimed, because the interval is wider than the margin of plus or minus 0.15.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/ci95",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.15"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Stochastic gridworlds, the full 100-MDP baseline, other segment lengths and the human-preference data were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "100"
+   ]
+  }
+ ]
+}

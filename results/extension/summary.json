@@ -1,0 +1,26 @@
+{
+ "n_mdps": 60,
+ "mean_d": 0.05682743713311949,
+ "ci95": [
+  -0.08281317379019469,
+  0.21053114989168398
+ ],
+ "wilcoxon_p": 0.9143682264976468,
+ "discordant": 40,
+ "verdict": "inconclusive",
+ "mechanism_spearman_tie_drop_vs_d": 0.22270935428364055,
+ "mean_tie_fraction": {
+  "3": 0.23944444444444443,
+  "10": 0.08777777777777776
+ },
+ "near_optimal_counts": {
+  "3": {
+   "regret": 53,
+   "partial_return": 49
+  },
+  "10": {
+   "regret": 54,
+   "partial_return": 49
+  }
+ }
+}

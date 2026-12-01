@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-039-prefs"],
+  "steps": [
+    {"name": "choose gridworld 4", "actions": [{"select": ["#seed", "4"]}], "expect": [{"text": ["#sheet-a h3", "gridworld 4"]}, {"count": ["#sheet-a tbody tr", 2]}]},
+    {"name": "compare gridworld 1", "actions": [{"select": ["#compare", "1"]}], "expect": [{"text": ["#sheet-b h3", "gridworld 1"]}]},
+    {"name": "open saved example", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#sheet-a h3", "gridworld 4"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 6
+}

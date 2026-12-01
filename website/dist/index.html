@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Segment length and the regret preference model: a reimplementation study</title>
+  <meta name="description" content="Does the regret model's lead over partial return shrink when preference segments get longer? A numpy reimplementation of Knox et al. on synthetic gridworlds.">
+  <script type="module" crossorigin src="/preference-model-segment-length/assets/main-GBeEC-sn.js"></script>
+  <link rel="stylesheet" crossorigin href="/preference-model-segment-length/assets/main-_413yAYY.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent reimplementation study of Knox et al., arXiv 2206.02231v3</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or unreadable, so no numbers are shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="first" aria-labelledby="title">
+        <div class="first-text">
+          <h1 id="title">Do longer preference segments shrink the regret model's lead?</h1>
+          <p class="lede" id="question">Knox et al. found that a reward learner built on the regret preference model beats one built on the partial return model. We asked whether that lead depends on short segments, where many pairs tie on partial return, and shrinks when segments are longer.</p>
+          <h2 class="h-small">What the paper showed, noiseless synthetic gridworlds at segment length 3</h2>
+          <p id="paper-result">With 3 noiseless preferences per gridworld, the regret learner found a near optimal reward in 51 of 100 gridworlds and the partial return learner in 41 of 100; with 300 preferences, 97 against 86 of 100.</p>
+          <h2 class="h-small">What we found, segment length 3 against 10, 60 synthetic gridworlds, 30 noiseless preferences</h2>
+          <p id="finding">On 60 synthetic gridworlds, the regret model's advantage over the partial return model did not detectably shrink when segments grew from 3 to 10 actions: mean change 0.057, 95% interval -0.083 to 0.211, Wilcoxon p 0.914, so the result is inconclusive.</p>
+          <p id="control" class="muted">Control (the partial return learner, same pairs and same fit). Near optimal counts, regret vs partial return, were 53 vs 49 of 60 at length 3 and 54 vs 49 of 60 at length 10.</p>
+        </div>
+        <figure class="saved needs-data" aria-labelledby="saved-cap">
+          <div id="saved-rows"></div>
+          <figcaption id="saved-cap"></figcaption>
+          <button id="open-saved" type="button" class="primary">Open this gridworld in the bench</button>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our work">
+        <div class="half">
+          <h2>The paper: Knox et al., synthetic gridworlds and human preferences</h2>
+          <p>Reward learning from preferences usually assumes a person prefers the segment that earned more reward, the partial return model. Knox et al. propose that people instead prefer the segment with lower regret, meaning the one that deviates less from optimal behaviour. They compare the two models as learning algorithms: label random segment pairs by each model, fit a reward, and count how often the learned reward gives a near optimal policy.</p>
+          <h3>Paper result: 100 noiseless gridworlds, segment length 3 (Section 6.2, Figure 10)</h3>
+          <p id="paper-detail">Near optimal counts, regret against partial return: 51 against 41 at 3 preferences, 83 against 73 at 30 and 97 against 86 at 300, each out of 100 gridworlds.</p>
+          <h3>Our reproduction: 20 development gridworlds, segment length 3</h3>
+          <p id="repro">On a 20-MDP development slice at length 3, the reimplementation reproduced the paper's ordering: 10 vs 5, 18 vs 12 and 20 vs 19 of 20 near optimal at 3, 30 and 300 preferences, against reported 51 vs 41, 83 vs 73 and 97 vs 86 of 100. The ordering held within the tolerance written before the run.</p>
+        </div>
+        <div class="half">
+          <h2>Our extension: segment length 3 against 10, 60 gridworlds, 30 preferences</h2>
+          <p>At length 3 many segment pairs earn the same reward, so the partial return model labels them as ties and learns nothing from them. Longer segments tie less often. We asked whether the regret model's lead comes from those ties and shrinks at length 10. D is the regret minus partial return gap in normalized return at length 3, minus the same gap at length 10, per gridworld.</p>
+          <h3>Primary endpoint: mean D over 60 gridworlds</h3>
+          <p id="ext-primary">On 60 synthetic gridworlds, the regret model's advantage over the partial return model did not detectably shrink when segments grew from 3 to 10 actions: mean change 0.057, 95% interval -0.083 to 0.211, Wilcoxon p 0.914, so the result is inconclusive. 40 of 60 MDPs had a nonzero paired difference, above the sealed floor of 20.</p>
+          <p id="ext-power" class="muted">The smallest mean change this design could detect was 0.34, so a smaller effect is not ruled out. Equivalence is not claimed, because the interval is wider than the margin of plus or minus 0.15.</p>
+          <h3>Mechanism check: partial return ties at lengths 3 and 10</h3>
+          <p id="ext-mech">The partial return tie fraction fell from 0.239 at length 3 to 0.088 at length 10, and its per-MDP drop correlated with the change at Spearman 0.223, with no test run.</p>
+          <h3>Checks on the run</h3>
+          <p id="ext-checks">An independent validator passed 12 of 12 checks and rejected 6 of 6 planted corruptions. A clean rerun matched 120 of 120 rows with a maximum absolute difference of 0.0 and the same verdict.</p>
+        </div>
+      </section>
+
+      <section class="bench needs-data" aria-labelledby="bench-h">
+        <h2 id="bench-h">Gridworld bench: 60 evaluation gridworlds, 30 noiseless preferences, lengths 3 and 10</h2>
+        <p class="muted">Pick a gridworld, read its evidence, compare it with a second one and export both as a JSON record that tools/check_export.py accepts.</p>
+        <div class="controls">
+          <label>Gridworld <select id="seed"></select></label>
+          <label>Compare with <select id="compare"></select></label>
+          <button id="play" type="button">Walk through all 60</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="muted" aria-live="polite">paused</span>
+        </div>
+        <div class="sheets stack-grid">
+          <article class="sheet" id="sheet-a" aria-live="polite"></article>
+          <article class="sheet" id="sheet-b"></article>
+        </div>
+        <button id="export" type="button" class="primary">Export these two gridworlds</button>
+      </section>
+
+      <section class="chart needs-data" aria-labelledby="chart-h">
+        <h2 id="chart-h">D for each of 60 gridworlds, lengths 3 against 10, 30 preferences</h2>
+        <div class="scroll-region" role="region" aria-label="Dot strip of D for 60 gridworlds" tabindex="0">
+          <svg id="strip" role="img" aria-labelledby="strip-desc" viewBox="0 0 720 240"></svg>
+        </div>
+        <p id="strip-desc" class="muted"></p>
+      </section>
+
+      <section class="more" aria-label="Methods, limits, evidence and sources">
+        <details>
+          <summary>Methods in plain terms</summary>
+          <p>Each gridworld comes from a seeded generator in src/prefs.py, a fresh numpy reimplementation; the authors' repository has no license, so none of its code is used. For each gridworld and length we draw 30 random segment pairs, label them without noise by each model, fit a linear reward with that model's logistic loss, solve the learned reward by value iteration and score the resulting policy under the true reward as normalized return, clipped to the range from -1 to 1. Near optimal means a normalized return above 0.9. The protocol, seeds and code were sealed before the evaluation run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p id="limits">Not run: Stochastic gridworlds, the full 100-MDP baseline, other segment lengths and the human-preference data were not run.</p>
+          <p>Deviations from the paper: discount 0.99, 5 reward features instead of 6, a regret learner built on 50 input policies, ties labelled one half, reward signs taken from the authors' code, and the failure state value left out. Only deterministic synthetic gridworlds and noiseless labels were tested; nothing here bears on human preferences. Tie cells in the bench show how many pairs tied, not which ones.</p>
+        </details>
+        <details>
+          <summary>Evidence behind every number</summary>
+          <ul id="evidence"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Knox, Hatgis-Kessell, Booth, Niekum, Stone and Allievi, Models of human preference for learning reward functions. arXiv 2206.02231v3. The authors' code repository has no license and was read only in private notes. Our code and data are generated locally. Interface review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Models of human preference for learning reward functions" (Knox et al.); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/preference-model-segment-length">Source and supplied research evidence</a></p></body>
+</html>

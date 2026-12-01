@@ -1,0 +1,9 @@
+{
+ "slug": "study-039",
+ "institution": "UT Austin",
+ "area": "reinforcement learning: reward learning from human preferences",
+ "accent": "#6d28d9",
+ "type_pairing": "Baskerville headings / Helvetica Neue text / SF Mono seeds and figures",
+ "archetype": "preference ledger: question, paper result and our finding beside one saved gridworld's two tie rows, then the paper half beside our half under setting-named headings, then a gridworld bench with seed list, evidence sheet, compare picker and export, one 60-dot D strip, then closed disclosures",
+ "signature": "tie rows: one gridworld's 30 sampled segment pairs drawn as two rows of 30 cells, length 3 above length 10, with as many cells hatched from the left as there were pairs tied on partial return"
+}
