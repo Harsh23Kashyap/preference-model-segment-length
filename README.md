@@ -1,5 +1,7 @@
 # Segment length and the regret preference model
 
+[Study website](https://harsh23kashyap.github.io/preference-model-segment-length/)
+
 A small study of one result in Knox et al., "Models of human preference for learning reward functions" (arXiv 2206.02231v3, https://arxiv.org/abs/2206.02231v3). The paper shows that a reward learner that assumes people judge segments by regret beats one that assumes they judge by partial return (the sum of rewards), on synthetic gridworlds with segments of 3 actions (Section 6.2, Figure 10). This project rebuilds the comparison in numpy and asks whether the advantage shrinks when segments grow to 10 actions.
 
 ## Question
