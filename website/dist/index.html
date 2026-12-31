@@ -6,8 +6,6 @@
   <meta name="robots" content="noindex">
   <title>Segment length and the regret preference model: a reimplementation study</title>
   <meta name="description" content="Does the regret model's lead over partial return shrink when preference segments get longer? A numpy reimplementation of Knox et al. on synthetic gridworlds.">
-  <script type="module" crossorigin src="/preference-model-segment-length/assets/main-GBeEC-sn.js"></script>
-  <link rel="stylesheet" crossorigin href="/preference-model-segment-length/assets/main-_413yAYY.css">
 <style id="study-focus-visibility">
 @layer study-focus-visibility {
   :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
@@ -17,6 +15,8 @@
   }
 }
 </style>
+  <script type="module" crossorigin src="/preference-model-segment-length/assets/main-CYRxEbpe.js"></script>
+  <link rel="stylesheet" crossorigin href="/preference-model-segment-length/assets/main-_413yAYY.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,11 +34,11 @@
         <div class="first-text">
           <h1 id="title">Do longer preference segments shrink the regret model's lead?</h1>
           <p class="lede" id="question">Knox et al. found that a reward learner built on the regret preference model beats one built on the partial return model. We asked whether that lead depends on short segments, where many pairs tie on partial return, and shrinks when segments are longer.</p>
+          <h2 class="h-small">Comparing lengths 3 and 10 in 60 synthetic gridworlds</h2>
+          <p id="finding">On 60 synthetic gridworlds, the regret model's advantage over the partial return model did not detectably shrink when segments grew from 3 to 10 actions: mean change 0.057, 95% interval -0.083 to 0.211, Wilcoxon p 0.914, so the result is inconclusive.</p>
+          <p id="control" class="muted">Both learners used the same pairs and fit procedure. Near optimal counts, regret vs partial return, were 53 vs 49 of 60 at length 3 and 54 vs 49 of 60 at length 10.</p>
           <h2 class="h-small">What the paper showed, noiseless synthetic gridworlds at segment length 3</h2>
           <p id="paper-result">With 3 noiseless preferences per gridworld, the regret learner found a near optimal reward in 51 of 100 gridworlds and the partial return learner in 41 of 100; with 300 preferences, 97 against 86 of 100.</p>
-          <h2 class="h-small">What we found, segment length 3 against 10, 60 synthetic gridworlds, 30 noiseless preferences</h2>
-          <p id="finding">On 60 synthetic gridworlds, the regret model's advantage over the partial return model did not detectably shrink when segments grew from 3 to 10 actions: mean change 0.057, 95% interval -0.083 to 0.211, Wilcoxon p 0.914, so the result is inconclusive.</p>
-          <p id="control" class="muted">Control (the partial return learner, same pairs and same fit). Near optimal counts, regret vs partial return, were 53 vs 49 of 60 at length 3 and 54 vs 49 of 60 at length 10.</p>
         </div>
         <figure class="saved needs-data" aria-labelledby="saved-cap">
           <div id="saved-rows"></div>

@@ -144,20 +144,26 @@ function render(data: StudyData): void {
   const valid = (n: unknown, fallback: number) => (typeof n === "number" && bySeed.has(n) ? n : fallback);
   let seed = valid(prefs.seed, SAVED_SEED);
   let compare = valid(prefs.compare, 0);
+  if (compare === seed) compare = rows.find((row) => row.seed !== seed)!.seed;
 
   const update = () => {
     seedSel.value = String(seed);
+    for (const option of cmpSel.options) option.disabled = Number(option.value) === seed;
     cmpSel.value = String(compare);
     sheet($("#sheet-a"), bySeed.get(seed)!, "Chosen");
     sheet($("#sheet-b"), bySeed.get(compare)!, "Compared");
     strip(data, rows, seed);
     writePrefs(PREFS_KEY, { seed, compare });
   };
-  seedSel.addEventListener("change", () => { seed = Number(seedSel.value); update(); });
+  const chooseSeed = (next: number) => {
+    if (next === compare) compare = seed;
+    seed = next;
+    update();
+  };
+  seedSel.addEventListener("change", () => chooseSeed(Number(seedSel.value)));
   cmpSel.addEventListener("change", () => { compare = Number(cmpSel.value); update(); });
   $("#open-saved").addEventListener("click", () => {
-    seed = SAVED_SEED;
-    update();
+    chooseSeed(SAVED_SEED);
     $("#bench-h").scrollIntoView();
     seedSel.focus();
   });
@@ -165,7 +171,7 @@ function render(data: StudyData): void {
   const play = $<HTMLButtonElement>("#play");
   const pause = $<HTMLButtonElement>("#pause");
   const playState = $("#playstate");
-  const playback = new Playback(rows.length, 400, (i) => { seed = rows[i].seed; update(); }, (st) => { playState.textContent = st; });
+  const playback = new Playback(rows.length, 400, (i) => chooseSeed(rows[i].seed), (st) => { playState.textContent = st; });
   if (reducedMotion.matches) {
     play.hidden = true;
     pause.hidden = true;

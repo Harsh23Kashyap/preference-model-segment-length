@@ -33,22 +33,16 @@ Fresh rerun of the evaluation into a new folder (about 75 seconds on a laptop CP
 environment/.venv/bin/python -B -c "import sys; sys.path.insert(0, 'scripts'); import run_extension; run_extension.main(out_dir=sys.argv[1])" "$(mktemp -d)"
 ```
 
-Site:
+## Website
 
-```
-cd website
-npm ci
-npm run build
-npm run check
-npm run preview
-```
+[Build or preview the public site](website/README.md) using the saved case data.
 
 ## Evidence labels
 - Primary result, control counts and mechanism numbers: actual local execution.
 - Validator (validate/validate_extension.py, imports nothing from src/ or scripts/): separately implemented local validation, 12 of 12 checks passed, 6 of 6 planted corruptions rejected.
 - Rerun: clean rerun, 120 of 120 rows matched with a maximum absolute difference of 0.0.
 - Minimum detectable effect: locally frozen.
-- Site: locally QA checked (40 of 40 checks). Hosting: awaiting deployment.
+- Site: locally QA checked (40 of 40 checks). Published through GitHub Pages.
 
 ## Limits
 - A reimplementation, not the authors' code. Deviations: discount 0.99, 5 features instead of 6, a log-sum-exp regret learner over 50 input policies, ties labelled 0.5, reward signs taken from the code, the -100 failure value left out.
@@ -58,4 +52,4 @@ npm run preview
 ## Licenses and credits
 Our code and text: MIT (LICENSE). Data and third-party terms: DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md. The paper is cited, not redistributed. The authors' repository has no license, so none of its code is used here.
 
-Written by Harsh Kashyap with help from AI tools. Not affiliated with or endorsed by the paper's authors or their institutions.
+Written by Harsh Kashyap. Not affiliated with or endorsed by the paper's authors or their institutions.
