@@ -29,7 +29,7 @@ function svgEl(name: string, attrs: Record<string, string | number>): SVGElement
 }
 
 // Tie rows: the number of tied pairs is stored per length, not which pairs tied, so cells are hatched from the left.
-function tieRows(row: MdpRow, idPrefix: string): SVGSVGElement {
+function tieRows(row: MdpRow, idPrefix: string): HTMLElement {
   const cell = 14, gap = 3, left = 96, w = left + PAIRS * (cell + gap);
   const svg = svgEl("svg", { viewBox: `0 0 ${w} 64`, role: "img", class: "tie-rows" }) as SVGSVGElement;
   const pat = svgEl("pattern", { id: `${idPrefix}-hatch`, width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
@@ -49,7 +49,22 @@ function tieRows(row: MdpRow, idPrefix: string): SVGSVGElement {
   });
   const t = row.lengths;
   svg.setAttribute("aria-label", `Gridworld ${row.seed}: ${t["3"].ties} of ${PAIRS} pairs tied on partial return at length 3, ${t["10"].ties} of ${PAIRS} at length 10`);
-  return svg;
+  const figure = document.createElement("div");
+  figure.className = "tie-figure";
+  const counts = document.createElement("dl");
+  counts.className = "phone-tie-counts";
+  counts.setAttribute("aria-label", "Tied pairs by segment length");
+  for (const length of ["3", "10"] as const) {
+    const item = document.createElement("div");
+    const label = document.createElement("dt");
+    const value = document.createElement("dd");
+    label.textContent = `Length ${length}`;
+    value.textContent = `${t[length].ties} of ${PAIRS} tied`;
+    item.append(label, value);
+    counts.append(item);
+  }
+  figure.append(svg, counts);
+  return figure;
 }
 
 function sheet(target: HTMLElement, row: MdpRow, role: string): void {

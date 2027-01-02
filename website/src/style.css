@@ -79,3 +79,12 @@ details li { margin: 0.5rem 0; max-width: 68ch; }
 .error { padding: 1.5rem; border: 1px solid var(--rule); background: var(--panel); }
 footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.9375rem; border-top: 1px solid var(--rule); }
 a { color: var(--accent); }
+
+.phone-tie-counts { display: none; }
+@media (max-width: 600px) {
+  #saved-rows { aspect-ratio: auto; }
+  .tie-rows .tie-label { display: none; }
+  .phone-tie-counts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; font-size: 1rem; margin: .25rem 0 .7rem; }
+  .phone-tie-counts div { border-top: 1px solid var(--rule); padding-top: .35rem; }
+  .phone-tie-counts dd { margin: .15rem 0 0; font-weight: 700; }
+}
