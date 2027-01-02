@@ -1,5 +1,5 @@
 {
-  ".github/workflows/pages.yml": "5d9f48a466c547a2a3149f1dc761aa5bc3d5b97c7d8951ef704c1f6bef35fbcd",
+  ".github/workflows/pages.yml": "378646f325a5beb3daa6c1e37bb494ee87fc724d02e70f5d785993281d2c5f25",
   ".gitignore": "8e3001c724403c3c107f6fff96d16009bbaae72e529c9b3eb1785ef171978e98",
   "BASELINE_FIDELITY.md": "1fbcf321bcc0fabcb7b5297333fdccf812fe7e17d22d7d2cb6d801f06d66cba2",
   "CLAIMS.md": "53e48b3730660600190b53c32ed28bfee925979b604e0171c7440d82c123f79a",
@@ -48,6 +48,7 @@
   "qa/screenshots/tablet-expanded.png": "aa858af0f67e5223c9dc4709db392d885612d0a274aa149a3954b954d6cb6242",
   "qa/screenshots/tablet-home.png": "05621490b8e045256d95d91649de17601abb16b0b701cd8aaefe6405e98d54ee",
   "qa/screenshots/tablet-text-200.png": "cec410146a8094b85110ae1ea1adad25aab2dfc2866c14b943d30e0f2c817463",
+  "release/opening.py": "d90974728b36cd745600bbda8e96ea1635a3dc3e95ae06681dda1818c667b986",
   "release/verify.py": "4dddb44549589b28e14b90a87138a8e1647ea6cc56c257990470101011a4411b",
   "results/dev/baseline.jsonl": "8400a998e5e51afa3fe9d1225e59016fc91a38a84ffebdea18d8236493db97d5",
   "results/dev/dev-baseline.log": "3900c44b6a23c11675cf9172c55ef84f94a6c450944c4d536790e19c53a0f801",
